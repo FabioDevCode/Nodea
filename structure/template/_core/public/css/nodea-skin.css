@@ -71,6 +71,31 @@
 }
 
 /* --------------------------------------------------------------------------
+   Toastr : restaurer les couleurs d'origine (conflit avec le composant
+   .toast de Bootstrap 5, meme nom de classes ; toastr est de plus charge
+   avant nodea-skin.css). Texte blanc lisible y compris au survol.
+   -------------------------------------------------------------------------- */
+.toast-success {
+	background-color: #51a351 !important;
+}
+
+.toast-info {
+	background-color: #2f96b4 !important;
+}
+
+.toast-warning {
+	background-color: #f89406 !important;
+}
+
+.toast-error {
+	background-color: #bd362f !important;
+}
+
+#toast-container > .toast {
+	color: #fff !important;
+}
+
+/* --------------------------------------------------------------------------
    Tables : bordure extérieure grise très clair (perdue entre BS4 et BS5 ;
    rendu DataTables des pages liste et tables simples des pages show)
    -------------------------------------------------------------------------- */

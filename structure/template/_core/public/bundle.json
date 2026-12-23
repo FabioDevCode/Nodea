@@ -3,7 +3,6 @@
 		"type": "css",
 		"files": [
 			"@app/public/vendor/fontawesome-free/css/all.min.css",
-			"@app/public/AdminLTE/plugins/toastr/toastr.min.css",
 			"@app/public/AdminLTE/plugins/select2/css/select2.min.css",
 			"@app/public/vendor/select2-bootstrap-5-theme/select2-bootstrap-5.min.css",
 			"@app/public/AdminLTE/plugins/summernote/summernote-bs4.min.css",
@@ -11,6 +10,7 @@
 			"@app/public/js/plugins/datetimepicker/css/bootstrap-datetimepicker.min.css",
 			"@app/public/vendor/bootstrap/css/bootstrap.min.css",
 			"@core/public/css/nodea-adminlte.css",
+			"@app/public/AdminLTE/plugins/toastr/toastr.min.css",
 			"@core/public/css/nodea-skin.css",
 			"@core/public/css/nodea.css",
 			"@core/public/css/intlTelInput.css",
