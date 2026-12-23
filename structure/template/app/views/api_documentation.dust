@@ -368,9 +368,8 @@
 
 		<!-- jQuery -->
 		<script src="/vendor/jquery/jquery-3.7.1.min.js"></script>
-		<!-- Bootstrap 4 -->
+		<!-- Bootstrap 5 -->
 		<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-		<!-- AdminLTE App -->
 		<!-- Moment js -->
 		<script src="/AdminLTE/plugins/moment/moment.min.js"></script>
 		<!-- Toastr -->
