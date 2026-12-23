@@ -192,18 +192,40 @@ textarea:focus {
 }
 
 /* --------------------------------------------------------------------------
-   Select2 (select de modules et selects de fiches) : etats de la liste
-   deroulante, adaptes au theme vendored select2-bootstrap-5.
+   Select2 (select de modules et selects de fiches) : focus sans lueur et
+   etats de la liste deroulante, adaptes au theme vendored select2-bootstrap-5.
    -------------------------------------------------------------------------- */
-/* Option selectionnee (module actif) : gris clair discret au lieu du bleu plein */
+/* Focus : aucune lueur nulle part, uniquement le changement de bordure.
+   Le theme peint la lueur via les etats --focus / --open du CONTENEUR
+   (pas un :focus sur la selection) : il faut cibler ces etats. */
+.select2-container--bootstrap-5 .select2-selection:focus,
+.select2-container--bootstrap-5 .select2-search__field:focus,
+.select2-selection:focus,
+.select2-search__field:focus {
+	box-shadow: none !important;
+	outline: none;
+}
+
+.select2-container--bootstrap-5.select2-container--focus .select2-selection,
+.select2-container--bootstrap-5.select2-container--open .select2-selection {
+	box-shadow: none !important;
+}
+
+/* Option selectionnee (module actif) : gris clair discret, jamais bleu.
+   select2 marque l'option active via aria-selected="true" (sans classe
+   --selected) : le cibler aussi, sinon la regle [aria-selected] du theme
+   (bleu #0d6efd) gagne. */
 .select2-container--bootstrap-5 .select2-results__option--selected,
+.select2-container--bootstrap-5 .select2-results__option[aria-selected="true"],
 .select2-results__option--selected {
 	background-color: #e9ecef !important;
 	color: #212529 !important;
 }
 
-/* Option survolee : bleu primaire, texte blanc */
+/* Option survolee : bleu primaire, texte blanc - y compris si c'est
+   l'option active survolee (specificite superieure a la regle grise) */
 .select2-container--bootstrap-5 .select2-results__option--highlighted,
+.select2-container--bootstrap-5 .select2-results__option[aria-selected="true"].select2-results__option--highlighted,
 .select2-results__option--highlighted {
 	background-color: var(--nodea-primary, #007bff) !important;
 	color: #fff !important;
@@ -213,6 +235,12 @@ textarea:focus {
 .select2-container--bootstrap-5 .select2-search--dropdown .select2-search__field,
 .select2-search--dropdown .select2-search__field {
 	padding: 6px !important;
+}
+
+/* Conteneur de recherche du dropdown : padding horizontal reduit
+   (.375rem uniforme au lieu de .375rem/.75rem du theme) */
+.select2-container--bootstrap-5 .select2-dropdown .select2-search {
+	padding: .375rem .375rem;
 }
 
 /* --------------------------------------------------------------------------
