@@ -2,14 +2,16 @@
 	"nodea_main_css": {
 		"type": "css",
 		"files": [
-			"@app/public/AdminLTE/plugins/fontawesome-free/css/all.min.css",
-			"@app/public/AdminLTE/plugins/toastr/toastr.min.css",
+			"@app/public/vendor/fontawesome-free/css/all.min.css",
 			"@app/public/AdminLTE/plugins/select2/css/select2.min.css",
-			"@app/public/AdminLTE/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css",
+			"@app/public/vendor/select2-bootstrap-5-theme/select2-bootstrap-5.min.css",
 			"@app/public/AdminLTE/plugins/summernote/summernote-bs4.min.css",
 			"@app/public/js/plugins/icheck/css/flat/blue.css",
 			"@app/public/js/plugins/datetimepicker/css/bootstrap-datetimepicker.min.css",
-			"@app/public/AdminLTE/dist/css/adminlte.min.css",
+			"@app/public/vendor/bootstrap/css/bootstrap.min.css",
+			"@core/public/css/nodea-adminlte.css",
+			"@app/public/AdminLTE/plugins/toastr/toastr.min.css",
+			"@core/public/css/nodea-skin.css",
 			"@core/public/css/nodea.css",
 			"@core/public/css/intlTelInput.css",
 			"@app/public/theme/nodea/css/style.css"
@@ -18,9 +20,9 @@
 	"nodea_main_js": {
 		"type": "js",
 		"files": [
-			"@app/public/AdminLTE/plugins/jquery/jquery.min.js",
-			"@app/public/AdminLTE/plugins/bootstrap/js/bootstrap.bundle.min.js",
-			"@app/public/AdminLTE/dist/js/adminlte.min.js",
+			"@app/public/vendor/jquery/jquery-3.7.1.min.js",
+			"@app/public/vendor/bootstrap/js/bootstrap.bundle.min.js",
+			"@core/public/js/nodea-layout.js",
 			"@app/public/js/plugins/moment/moment.min.js",
 			"@app/public/js/plugins/moment/locale/fr.js",
 			"@app/public/AdminLTE/plugins/toastr/toastr.min.js",

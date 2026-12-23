@@ -5,11 +5,11 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{#__ key="app.name"/}</title>
         <!-- Font Awesome -->
-        <link rel="stylesheet" href="/AdminLTE/plugins/fontawesome-free/css/all.min.css">
-        <!-- icheck bootstrap -->
-        <link rel="stylesheet" href="/AdminLTE/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
-        <!-- Theme style -->
-        <link rel="stylesheet" href="/AdminLTE/dist/css/adminlte.min.css">
+        <link rel="stylesheet" href="/vendor/fontawesome-free/css/all.min.css">
+        <!-- Bootstrap 5 -->
+        <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+        <!-- Nodea skin (look AdminLTE par-dessus Bootstrap 5) -->
+        <link rel="stylesheet" href="/core/css/nodea-skin.css">
         <!-- Nodea style -->
         <link rel="stylesheet" href="/core/css/login.css">
         <!-- Theme -->
@@ -46,11 +46,9 @@
         </div>
 
         <!-- jQuery -->
-        <script src="/AdminLTE/plugins/jquery/jquery.min.js"></script>
-        <!-- Bootstrap 4 -->
-        <script src="/AdminLTE/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
-        <!-- AdminLTE App -->
-        <script src="/AdminLTE/dist/js/adminlte.min.js"></script>
+        <script src="/vendor/jquery/jquery-3.7.1.min.js"></script>
+        <!-- Bootstrap 5 -->
+        <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
         <!-- Input Mask -->
         <script src="/AdminLTE/plugins/inputmask/jquery.inputmask.min.js" type="text/javascript"></script>
         <script>var toastrArray = [];</script>
@@ -91,28 +89,26 @@
             function doModal(title, content) {
                 $('#tmp_text_modal').remove();
                 var modal_html = '\
-                <div id="tmp_text_modal" class="modal fade" tabindex="-1" role="dialog">\
-                    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">\
+                <div id="tmp_text_modal" class="modal fade" tabindex="-1">\
+                    <div class="modal-dialog modal-dialog-centered modal-lg">\
                         <div class="modal-content">\
                             <div class="modal-header">\
-                                <h4>' + title + '</h4>\
-                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">\
-                                    <span aria-hidden="true">&times;</span>\
-                                </button>\
+                                <h4 class="modal-title">' + title + '</h4>\
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>\
                             </div>\
                             <div class="modal-body">\
                                 <p>' + content.replace(/(?:\r\n|\r|\n)/g, '<br>') + '</p>\
                             </div>\
                             <div class="modal-footer">\
-                                <span class="btn btn-default" data-dismiss="modal">\
+                                <button type="button" class="btn btn-default" data-bs-dismiss="modal">\
                                     Fermer\
-                                </span>\
+                                </button>\
                             </div>\
                         </div>\
                     </div>\
                 </div>';
                 $("body").append(modal_html);
-                $("#tmp_text_modal").modal();
+                new bootstrap.Modal(document.getElementById("tmp_text_modal")).show();
             }
 
             $(document).on('click', '.login-help', function() {

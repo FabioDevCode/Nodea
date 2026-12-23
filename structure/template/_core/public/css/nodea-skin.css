@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Nodea skin - Surcharges specifiques Nodea par-dessus Bootstrap 5.3
+   et le CSS de composants AdminLTE (nodea-adminlte.css).
+   Le look AdminLTE (layout, sidebar, cards, small-box, info-box, login...)
+   est fourni par nodea-adminlte.css charge AVANT cette feuille.
+   Scope : palette Nodea, ajustements du theme, utilitaires BS4 non repris
+   par BS5 mais encore produits par le generateur.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Palette Nodea (surchargeable par le theme de l'app via style.css)
+   -------------------------------------------------------------------------- */
+:root {
+	--nodea-primary: #007bff;
+}
+
+/* --------------------------------------------------------------------------
+   Ajustements du theme Nodea
+   -------------------------------------------------------------------------- */
+.badge-version {
+	padding: 0.35em 0.5em;
+}
+
+.main-sidebar .app-logo {
+	text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Composant icheck "flat blue" du login (markup <input> + <label> dans
+   .icheck-primary ; reprise des couleurs de l'ancien icheck-bootstrap)
+   -------------------------------------------------------------------------- */
+.icheck-primary > input:first-child {
+	position: absolute;
+	opacity: 0;
+}
+
+.icheck-primary > label {
+	padding-left: 1.7rem;
+	position: relative;
+	cursor: pointer;
+}
+
+.icheck-primary > label::before {
+	background-color: #fff;
+	border: 1px solid #adb5bd;
+	border-radius: 0.15rem;
+	content: "";
+	display: inline-block;
+	height: 1rem;
+	left: 0;
+	position: absolute;
+	top: 0.15rem;
+	width: 1rem;
+}
+
+.icheck-primary > input:checked + label::before {
+	background-color: var(--nodea-primary);
+	border-color: var(--nodea-primary);
+}
+
+.icheck-primary > input:checked + label::after {
+	color: #fff;
+	content: "\f00c";
+	font-family: "Font Awesome 6 Free";
+	font-weight: 900;
+	font-size: 0.75rem;
+	display: inline-block;
+	left: 0.2rem;
+	position: absolute;
+	top: 0.1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Toastr : restaurer les couleurs d'origine (conflit avec le composant
+   .toast de Bootstrap 5, meme nom de classes ; toastr est de plus charge
+   avant nodea-skin.css). Texte blanc lisible y compris au survol.
+   -------------------------------------------------------------------------- */
+.toast-success {
+	background-color: #51a351 !important;
+}
+
+.toast-info {
+	background-color: #2f96b4 !important;
+}
+
+.toast-warning {
+	background-color: #f89406 !important;
+}
+
+.toast-error {
+	background-color: #bd362f !important;
+}
+
+#toast-container > .toast {
+	color: #fff !important;
+}
+
+/* --------------------------------------------------------------------------
+   Transitions : les transitions de largeur/marge (sidebar, brand-link,
+   content-wrapper) sont deja fournies par le CSS AdminLTE vendore
+   (nodea-adminlte.css) ; elles etaient neutralisees par body.hold-transition
+   (transition: none !important), classe qu'adminlte.min.js retirait au
+   chargement - nodea-layout.js s'en charge maintenant. Pas de doublon ici.
+   --------------------------------------------------------------------------
+   Treeviews du menu lateral : petite animation a l'ouverture (absente du
+   CSS AdminLTE vendore). La fermeture reste instantanee.
+   -------------------------------------------------------------------------- */
+@keyframes nodea-fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(-8%);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.sidebar li.menu-open > .nav-treeview {
+	animation: nodea-fade-in 0.25s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Tables : bordure extérieure grise très clair (perdue entre BS4 et BS5 ;
+   rendu DataTables des pages liste et tables simples des pages show)
+   -------------------------------------------------------------------------- */
+.table {
+	border: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+/* --------------------------------------------------------------------------
+   Champs non éditables des pages show : look Bootstrap 4 (fond gris clair),
+   distinct des champs éditables. Spécificité supérieure au CSS AdminLTE
+   vendored, chargé avant cette feuille.
+   -------------------------------------------------------------------------- */
+.form-control[readonly],
+.form-control:disabled,
+select[readonly],
+select:disabled,
+textarea[readonly],
+textarea:disabled {
+	background-color: #e9ecef;
+	opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Select2 multiple désactivé (pages show) : conteneur gris clair cohérent
+   avec les champs readonly, mais "pills" des valeurs sélectionnées lisibles
+   (fond blanc + bordure gris clair). Sélecteurs adaptés au thème vendored
+   select2-bootstrap-5 ; le select d'origine disabled précède le conteneur.
+   -------------------------------------------------------------------------- */
+select:disabled + .select2-container--bootstrap-5 .select2-selection--multiple,
+.select2-container--bootstrap-5.select2-container--disabled .select2-selection--multiple {
+	background-color: #e9ecef;
+	opacity: 1;
+}
+
+select:disabled + .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__choice,
+.select2-container--bootstrap-5.select2-container--disabled .select2-selection--multiple .select2-selection__choice {
+	background-color: #fff;
+	border: 1px solid #dee2e6;
+	color: #212529;
+}
+
+/* --------------------------------------------------------------------------
+   Utilitaires Bootstrap 4 retires de Bootstrap 5 mais encore utilises par
+   les dust du template et le generateur (jusqu'a la phase 5)
+   -------------------------------------------------------------------------- */
+.btn-block {
+	display: block;
+	width: 100%;
+}
+
+.font-weight-light {
+	font-weight: 300;
+}
+
+.no-gutters {
+	--bs-gutter-x: 0;
+	--bs-gutter-y: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Focus des inputs : pas de lueur Bootstrap 5 (focus ring), juste le
+   changement de bordure gere par Bootstrap (look AdminLTE 3)
+   -------------------------------------------------------------------------- */
+.form-control:focus,
+.form-select:focus,
+select:focus,
+textarea:focus {
+	box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   Select2 (select de modules et selects de fiches) : focus sans lueur et
+   etats de la liste deroulante, adaptes au theme vendored select2-bootstrap-5.
+   -------------------------------------------------------------------------- */
+/* Focus : aucune lueur nulle part, uniquement le changement de bordure.
+   Le theme peint la lueur via les etats --focus / --open du CONTENEUR
+   (pas un :focus sur la selection) : il faut cibler ces etats. */
+.select2-container--bootstrap-5 .select2-selection:focus,
+.select2-container--bootstrap-5 .select2-search__field:focus,
+.select2-selection:focus,
+.select2-search__field:focus {
+	box-shadow: none !important;
+	outline: none;
+}
+
+.select2-container--bootstrap-5.select2-container--focus .select2-selection,
+.select2-container--bootstrap-5.select2-container--open .select2-selection {
+	box-shadow: none !important;
+}
+
+/* Option selectionnee (module actif) : gris clair discret, jamais bleu.
+   select2 marque l'option active via aria-selected="true" (sans classe
+   --selected) : le cibler aussi, sinon la regle [aria-selected] du theme
+   (bleu #0d6efd) gagne. */
+.select2-container--bootstrap-5 .select2-results__option--selected,
+.select2-container--bootstrap-5 .select2-results__option[aria-selected="true"],
+.select2-results__option--selected {
+	background-color: #e9ecef !important;
+	color: #212529 !important;
+}
+
+/* Option survolee : bleu primaire, texte blanc - y compris si c'est
+   l'option active survolee (specificite superieure a la regle grise) */
+.select2-container--bootstrap-5 .select2-results__option--highlighted,
+.select2-container--bootstrap-5 .select2-results__option[aria-selected="true"].select2-results__option--highlighted,
+.select2-results__option--highlighted {
+	background-color: var(--nodea-primary, #007bff) !important;
+	color: #fff !important;
+}
+
+/* Champ de recherche du dropdown select2 : padding 6px uniforme */
+.select2-container--bootstrap-5 .select2-search--dropdown .select2-search__field,
+.select2-search--dropdown .select2-search__field {
+	padding: 6px !important;
+}
+
+/* Conteneur de recherche du dropdown : padding horizontal reduit
+   (.375rem uniforme au lieu de .375rem/.75rem du theme) */
+.select2-container--bootstrap-5 .select2-dropdown .select2-search {
+	padding: .375rem .375rem;
+}
+
+/* --------------------------------------------------------------------------
+   Navbar (main-header) : padding horizontal 8px, aligne sur le padding
+   vertical existant ; le bouton hamburger reste positionne par son nav-item
+   -------------------------------------------------------------------------- */
+.main-header.navbar,
+nav.main-header {
+	padding-left: 8px;
+	padding-right: 8px;
+}

@@ -41,6 +41,7 @@ function ajax_select(select, placeholder) {
 	var url = select.data('href') ? select.data('href') : select.data('url') ? select.data('url') : '/' + select.data('source') + '/search';
 	select.select2({
 		placeholder: placeholder,
+		theme: "bootstrap-5",
 		allowClear: true,
 		ajax: {
 			url: url,
@@ -300,7 +301,7 @@ let NodeaForms = (_ => {
 				selector: "select:not(.ajax):not(.regular-select):not(.custom-select)",
 				initializer: (element) => {
 					if (typeof element.data("select2") === "undefined")
-						element.select2();
+						element.select2({ theme: "bootstrap-5" });
 				},
 				validator: (element, form) => {
 					const val = element.val();
@@ -1034,7 +1035,7 @@ let NodeaForms = (_ => {
 										// Close tab
 										NodeaTabs.reloadTab();
 										// Hide modal
-										statusCommentModal.modal('hide');
+										bootstrap.Modal.getOrCreateInstance(statusCommentModal[0]).hide();
 										// Delete modal clone
 										setTimeout(statusCommentModal.remove, 200);
 									}
@@ -1050,7 +1051,7 @@ let NodeaForms = (_ => {
 						statusCommentModal.find('form').submit(statusCommentSubmit);
 
 
-						statusCommentModal.modal('show');
+						bootstrap.Modal.getOrCreateInstance(statusCommentModal[0]).show();
 					});
 				}
 			}

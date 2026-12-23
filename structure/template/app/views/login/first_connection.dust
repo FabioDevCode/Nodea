@@ -19,29 +19,21 @@
 		<label for="login">{#__ key="login.login"/}</label>
 		<div class="input-group mb-3">
 			<input type="text" class="form-control" placeholder='{#__ key="login.login"/}' name="login" value="{login}" required>
-			<div class="input-group-append">
-				<div class="input-group-text">
-					<span class="fas fa-user"></span>
-				</div>
-			</div>
+
+				<div class="input-group-text"><span class="fas fa-user"></span></div>
 		</div>
 		<label for="password">{#__ key="login.password"/}</label>
 		<div class="input-group mb-3">
 			<input type="password" id="password" class="form-control" placeholder='{#__ key="login.password"/}' name="password" title="12 caractères minimum avec une majuscule, un chiffre et un caractère spécial !@#$%^&?*" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&?*]).{12,120}$" required>
-			<div class="input-group-append">
-				<div class="input-group-text login-help" data-title='{#__ key="login.first_connection.help.password_title"/}' data-content='{#__ key="login.first_connection.help.password_content"/}'>
-					<span class="fas fa-lock"></span>
-				</div>
+			<div class="input-group-text login-help" data-title='{#__ key="login.first_connection.help.password_title"/}' data-content='{#__ key="login.first_connection.help.password_content"/}'>
+				<span class="fas fa-lock"></span>
 			</div>
 		</div>
 		<label for="confirm_password">{#__ key="login.confirm_password"/}</label>
 		<div class="input-group mb-3">
 			<input type="password" id="confirm_password" class="form-control" placeholder='{#__ key="login.confirm_password"/}' name="confirm_password" title="12 caractères minimum avec une majuscule, un chiffre et un caractère spécial !@#$%^&?*" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&?*]).{12,120}$" required>
-			<div class="input-group-append">
-				<div class="input-group-text">
-					<span class="fas fa-lock"></span>
-				</div>
-			</div>
+
+				<div class="input-group-text"><span class="fas fa-lock"></span></div>
 		</div>
 		<br>
 		<div class="row">

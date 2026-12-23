@@ -5,7 +5,7 @@
 		input[type="checkbox"] {
 			cursor: pointer !important;
 		}
-		.custom-control, tr.module-tr {
+		.form-check, tr.module-tr {
 			cursor: pointer !important;
 		}
 		tr.module-tr:hover {
@@ -26,7 +26,7 @@
                 </h1>
             </div>
             <div class="col-sm-6">
-                <ol class="breadcrumb float-sm-right">
+                <ol class="breadcrumb float-sm-end">
                 	<li class="breadcrumb-item">
                         <a href="/module/home">
                             <i class="fa fa-home"></i>&nbsp;&nbsp;
@@ -91,9 +91,9 @@
 												<tr class='entity-tr' style="display: none;" data-module='{tradKeyModule}'>
 													<td>
 														{#__ key=tradKeyEntity /}
-														<div class="custom-control custom-switch custom-switch-off-danger custom-switch-on-success">
-															<input data-state='0' type="checkbox" class="no-icheck toggle-checks-tr custom-control-input" id="switch-{tradKeyEntity}">
-															<label class="custom-control-label" for="switch-{tradKeyEntity}"></label>
+														<div class="form-check form-switch">
+															<input data-state='0' type="checkbox" class="no-icheck toggle-checks-tr form-check-input" id="switch-{tradKeyEntity}">
+															<label class="form-check-label" for="switch-{tradKeyEntity}"></label>
 														</div>
 													</td>
 
@@ -104,9 +104,9 @@
 															{@eq key=id value=1 /}
 															{@any}
 																<td>
-																	<div class="custom-control custom-switch custom-switch-off-danger custom-switch-on-success">
-																		<input data-state='0' type="checkbox" class="no-icheck toggle-checks-td custom-control-input" id="switch-{name}-{f_label}">
-																		<label class="custom-control-label" for="switch-{name}-{f_label}"></label>
+																	<div class="form-check form-switch">
+																		<input data-state='0' type="checkbox" class="no-icheck toggle-checks-td form-check-input" id="switch-{name}-{f_label}">
+																		<label class="form-check-label" for="switch-{name}-{f_label}"></label>
 																	</div>
 																	{@isActionChecked action="read" source=currentEntity target=f_label}
 																		<label class="no-weight" for="{name}.{f_label}.read"><input name="{name}.{f_label}.read" class="no-icheck" type="checkbox" checked> {#__ key="administration.access_settings.action.read"/}</label>

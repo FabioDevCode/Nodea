@@ -16,22 +16,22 @@ function doModal(title, content) {
         <div class="modal-dialog">\
             <div class="modal-content">\
                 <div class="modal-header">\
-                    <h4>' + title + '</h4>\
-                    <a class="close" data-dismiss="modal">×</a>\
+                    <h4 class="modal-title">' + title + '</h4>\
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>\
                 </div>\
                 <div class="modal-body">\
                     <p>' + content.replace(/(?:\r\n|\r|\n)/g, '<br>') + '</p>\
                 </div>\
                 <div class="modal-footer">\
-                    <span class="btn btn-default" data-dismiss="modal">\
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">\
                         '+(lang_user === 'fr-FR' ? 'Fermer' : 'close')+'\
-                    </span>\
+                    </button>\
                 </div>\
             </div>\
         </div>\
     </div>';
     $("body").append(modal_html);
-    $("#tmp_text_modal").modal();
+    new bootstrap.Modal(document.getElementById("tmp_text_modal")).show();
 }
 
 // File viewer generation
@@ -195,7 +195,7 @@ var Nodea = (enables = {}) => {
                             $("#prevHelp").show();
                         $("#inlineHelp").find(".modal-title").html($(currentHelp).parents('label').text());
                         $("#inlineHelp").find(".modal-body").html(content);
-                        $("#inlineHelp").modal('show');
+                        bootstrap.Modal.getOrCreateInstance(document.getElementById("inlineHelp")).show();
                     }
                 });
             });
