@@ -11,7 +11,7 @@
 		{! Select2 !}
 		<link href="/AdminLTE/plugins/select2/css/select2.min.css" rel="stylesheet" type="text/css">
 		{! Select2 BS4 Theme !}
-		<link href="/AdminLTE/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" type="text/css">
+		<link href="/vendor/select2-bootstrap-5-theme/select2-bootstrap-5.min.css" rel="stylesheet" type="text/css">
 		{! iCheck !}
 		<link href="/js/plugins/icheck/css/flat/blue.css" rel="stylesheet" type="text/css">
 		{! Bootstrap 5 + skin Nodea !}
