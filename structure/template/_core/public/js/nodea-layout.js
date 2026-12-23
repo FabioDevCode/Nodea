@@ -9,11 +9,66 @@
  * - Collapse cards : [data-card-widget="collapse"] -> .was-collapsed sur la .card
  *   parente + icone fa-minus / fa-plus
  * Les dropdowns sont gerees nativement par Bootstrap 5 (data-bs-toggle="dropdown").
+ *
+ * - Shim de compatibilite BS4 -> BS5 (docs/phase2_fixes.md) : le generateur
+ *   produit encore du markup Bootstrap 4 (data-toggle, data-target, data-dismiss,
+ *   data-ride) que Bootstrap 5 ignore. Ces attributs sont traduits a la volee
+ *   vers leurs equivalents data-bs-* : au chargement de la page, via un
+ *   MutationObserver sur le DOM, et via window.nodeaCompat(root) utilisable
+ *   apres chaque injection AJAX. Pont jusqu'a la phase 5 (generator-pieces).
  */
 (function () {
 	'use strict';
 
 	var SIDEBAR_PREF_KEY = 'nodea_sidebar_preference';
+
+	/* ------------------------------------------------------------------ */
+	/* Shim de compatibilite markup BS4 -> BS5                            */
+	/* ------------------------------------------------------------------ */
+	var BS4_TO_BS5_ATTRS = {
+		'data-toggle': 'data-bs-toggle',
+		'data-target': 'data-bs-target',
+		'data-dismiss': 'data-bs-dismiss',
+		'data-ride': 'data-bs-ride'
+	};
+	var BS4_SELECTOR = '[data-toggle], [data-target], [data-dismiss], [data-ride]';
+
+	function translateBs4Attributes(element) {
+		for (var oldAttr in BS4_TO_BS5_ATTRS) {
+			var newAttr = BS4_TO_BS5_ATTRS[oldAttr];
+			if (element.hasAttribute(oldAttr) && !element.hasAttribute(newAttr)) {
+				element.setAttribute(newAttr, element.getAttribute(oldAttr));
+			}
+		}
+	}
+
+	function nodeaCompat(root) {
+		var scope = root;
+		if (!scope) return;
+		if (scope.nodeType === 9) scope = scope.body;
+		if (!scope || scope.nodeType !== 1) return;
+		translateBs4Attributes(scope);
+		var candidates = scope.querySelectorAll(BS4_SELECTOR);
+		for (var i = 0; i < candidates.length; i++) {
+			translateBs4Attributes(candidates[i]);
+		}
+	}
+
+	function initCompatObserver() {
+		if (typeof MutationObserver === 'undefined') return;
+		var observer = new MutationObserver(function (mutations) {
+			for (var i = 0; i < mutations.length; i++) {
+				var added = mutations[i].addedNodes;
+				for (var j = 0; j < added.length; j++) {
+					nodeaCompat(added[j]);
+				}
+			}
+		});
+		observer.observe(document.body, { childList: true, subtree: true });
+	}
+
+	/* Expose pour les injections AJAX manuelles de contenu dust */
+	window.nodeaCompat = nodeaCompat;
 
 	function toggleSidebar() {
 		var collapsed = document.body.classList.toggle('sidebar-collapse');
@@ -63,6 +118,8 @@
 	}
 
 	function init() {
+		nodeaCompat(document);
+		initCompatObserver();
 		initSidebarToggle();
 		initCardCollapse();
 	}
