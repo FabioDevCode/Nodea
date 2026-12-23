@@ -50,6 +50,8 @@
 	];
 
 	function renameBs4Classes(element) {
+		/* className n'est pas une string sur les elements SVG : on les ignore */
+		if (typeof element.className !== 'string') return;
 		var tokens = element.className.split(/\s+/).filter(Boolean);
 		var changed = false;
 		for (var i = 0; i < tokens.length; i++) {
