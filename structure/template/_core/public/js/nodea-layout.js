@@ -237,10 +237,22 @@
 		});
 	}
 
+	function enableTransitions() {
+		/* adminlte.min.js retirait body.hold-transition au chargement : cette
+		   classe neutralise toutes les transitions de la sidebar (transition:
+		   none !important dans le CSS AdminLTE vendore) pour eviter le flash
+		   au premier rendu. On reproduit ce comportement une fois la page
+		   chargee, apres une frame de rendu. */
+		window.requestAnimationFrame(function () {
+			document.body.classList.remove('hold-transition');
+		});
+	}
+
 	function init() {
 		nodeaCompat(document);
 		initCompatObserver();
 		initDelegatedListeners();
+		enableTransitions();
 	}
 
 	if (document.readyState === 'loading') {

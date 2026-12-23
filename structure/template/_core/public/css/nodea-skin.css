@@ -96,6 +96,31 @@
 }
 
 /* --------------------------------------------------------------------------
+   Transitions : les transitions de largeur/marge (sidebar, brand-link,
+   content-wrapper) sont deja fournies par le CSS AdminLTE vendore
+   (nodea-adminlte.css) ; elles etaient neutralisees par body.hold-transition
+   (transition: none !important), classe qu'adminlte.min.js retirait au
+   chargement - nodea-layout.js s'en charge maintenant. Pas de doublon ici.
+   --------------------------------------------------------------------------
+   Treeviews du menu lateral : petite animation a l'ouverture (absente du
+   CSS AdminLTE vendore). La fermeture reste instantanee.
+   -------------------------------------------------------------------------- */
+@keyframes nodea-fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(-8%);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.sidebar li.menu-open > .nav-treeview {
+	animation: nodea-fade-in 0.25s ease;
+}
+
+/* --------------------------------------------------------------------------
    Tables : bordure extérieure grise très clair (perdue entre BS4 et BS5 ;
    rendu DataTables des pages liste et tables simples des pages show)
    -------------------------------------------------------------------------- */
