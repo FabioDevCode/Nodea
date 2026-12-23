@@ -65,12 +65,18 @@
 				}
 			}
 		}
-		/* badge badge-X -> badge text-bg-X (BS5), sans doublon si deja present */
+		/* badge badge-X -> badge text-bg-X (BS5), UNIQUEMENT pour les
+	   modificateurs de couleur Bootstrap 4 connus : les classes custom
+	   comme .badge-version (stylees par nodea.css / theme) ne doivent
+	   JAMAIS etre renommees. Sans doublon si text-bg-X deja present. */
+		var BS4_BADGE_COLORS = ['primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark'];
 		var hasBadge = tokens.indexOf('badge') !== -1;
 		if (hasBadge) {
 			for (var k = 0; k < tokens.length; k++) {
 				var badgeMatch = tokens[k].match(/^badge-(\w+)$/);
-				if (badgeMatch && tokens.indexOf('text-bg-' + badgeMatch[1]) === -1) {
+				if (badgeMatch
+					&& BS4_BADGE_COLORS.indexOf(badgeMatch[1]) !== -1
+					&& tokens.indexOf('text-bg-' + badgeMatch[1]) === -1) {
 					tokens[k] = 'text-bg-' + badgeMatch[1];
 					changed = true;
 				}
