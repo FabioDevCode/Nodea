@@ -10,6 +10,7 @@
 			"@app/public/js/plugins/icheck/css/flat/blue.css",
 			"@app/public/js/plugins/datetimepicker/css/bootstrap-datetimepicker.min.css",
 			"@app/public/vendor/bootstrap/css/bootstrap.min.css",
+			"@core/public/css/nodea-adminlte.css",
 			"@core/public/css/nodea-skin.css",
 			"@core/public/css/nodea.css",
 			"@core/public/css/intlTelInput.css",
