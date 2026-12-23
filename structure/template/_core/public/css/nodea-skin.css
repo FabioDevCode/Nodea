@@ -71,6 +71,48 @@
 }
 
 /* --------------------------------------------------------------------------
+   Tables : bordure extérieure grise très clair (perdue entre BS4 et BS5 ;
+   rendu DataTables des pages liste et tables simples des pages show)
+   -------------------------------------------------------------------------- */
+.table {
+	border: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+/* --------------------------------------------------------------------------
+   Champs non éditables des pages show : look Bootstrap 4 (fond gris clair),
+   distinct des champs éditables. Spécificité supérieure au CSS AdminLTE
+   vendored, chargé avant cette feuille.
+   -------------------------------------------------------------------------- */
+.form-control[readonly],
+.form-control:disabled,
+select[readonly],
+select:disabled,
+textarea[readonly],
+textarea:disabled {
+	background-color: #e9ecef;
+	opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Select2 multiple désactivé (pages show) : conteneur gris clair cohérent
+   avec les champs readonly, mais "pills" des valeurs sélectionnées lisibles
+   (fond blanc + bordure gris clair). Sélecteurs adaptés au thème vendored
+   select2-bootstrap-5 ; le select d'origine disabled précède le conteneur.
+   -------------------------------------------------------------------------- */
+select:disabled + .select2-container--bootstrap-5 .select2-selection--multiple,
+.select2-container--bootstrap-5.select2-container--disabled .select2-selection--multiple {
+	background-color: #e9ecef;
+	opacity: 1;
+}
+
+select:disabled + .select2-container--bootstrap-5 .select2-selection--multiple .select2-selection__choice,
+.select2-container--bootstrap-5.select2-container--disabled .select2-selection--multiple .select2-selection__choice {
+	background-color: #fff;
+	border: 1px solid #dee2e6;
+	color: #212529;
+}
+
+/* --------------------------------------------------------------------------
    Utilitaires Bootstrap 4 retires de Bootstrap 5 mais encore utilises par
    les dust du template et le generateur (jusqu'a la phase 5)
    -------------------------------------------------------------------------- */
