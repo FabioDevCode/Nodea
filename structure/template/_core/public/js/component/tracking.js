@@ -25,7 +25,7 @@ $(function () {
 					method: 'GET',
 					success: function (result) {
 						$('#trackingModal').find('.modal-body').html(result);
-						$('#trackingModal').modal('show');
+						bootstrap.Modal.getOrCreateInstance(document.getElementById('trackingModal')).show();
 					},
 					error: function (err) {
 						console.error(err);

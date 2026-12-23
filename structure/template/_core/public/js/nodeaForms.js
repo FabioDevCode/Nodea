@@ -1034,7 +1034,7 @@ let NodeaForms = (_ => {
 										// Close tab
 										NodeaTabs.reloadTab();
 										// Hide modal
-										statusCommentModal.modal('hide');
+										bootstrap.Modal.getOrCreateInstance(statusCommentModal[0]).hide();
 										// Delete modal clone
 										setTimeout(statusCommentModal.remove, 200);
 									}
@@ -1050,7 +1050,7 @@ let NodeaForms = (_ => {
 						statusCommentModal.find('form').submit(statusCommentSubmit);
 
 
-						statusCommentModal.modal('show');
+						bootstrap.Modal.getOrCreateInstance(statusCommentModal[0]).show();
 					});
 				}
 			}
