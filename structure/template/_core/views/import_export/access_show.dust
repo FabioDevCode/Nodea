@@ -65,7 +65,7 @@
 								<hr style="margin-top: 5px;">
 								<b style="color:orange;">{#__ key="administration.import_export.access.warning" /}</b>
 								<form action="/import_export/access_import" method="POST" id="import_form">
-									<div class="form-group">
+									<div class="mb-3">
 										<label for="import_file">
 											{#__ key="administration.import_export.access.import_file_name"/}
 										</label>

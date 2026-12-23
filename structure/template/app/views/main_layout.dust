@@ -53,12 +53,12 @@
 			<nav class="main-header navbar navbar-expand navbar-dark navbar-light">
 				<ul class="navbar-nav">
 					<li class="nav-item">
-						<a class="nav-link sidebar-toggle" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i><span style="display:none;">Menu</span></a>
+						<a class="nav-link sidebar-toggle" data-widget="push-menu" href="#" role="button"><i class="fas fa-bars"></i><span style="display:none;">Menu</span></a>
 					</li>
 				</ul>
 
 				<!-- Right navbar links -->
-				<ul class="navbar-nav ml-auto">
+				<ul class="navbar-nav ms-auto">
 
 					{! Version !}
 					<li class="nav-item">
@@ -80,22 +80,22 @@
 
 					{! Notifications !}
 					<li class="nav-item dropdown">
-						<a class="nav-link" data-toggle="dropdown" href="#">
+						<a class="nav-link" data-bs-toggle="dropdown" href="#">
 							<i class="far fa-bell"></i><span style="display:none;">Notifications</span>
-							<span id="notification-total" class="badge badge-warning navbar-badge">
+							<span id="notification-total" class="badge text-bg-warning navbar-badge">
 								{@gt key=notificationsCount value=0}
 									{notificationsCount}
 								{/gt}
 							</span>
 						</a>
-						<div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+						<div class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
 							<span id="notification-header" class="dropdown-item dropdown-header">{notificationsCount} Notifications</span>
 							<div class="dropdown-divider"></div>
 							<div id="notification-wrapper">
 							{#notifications}
 								<a href="/notification/read/{id}" class="dropdown-item">
-									<i class="fas {f_icon} mr-2" style="color: {f_color};"></i>&nbsp;{f_title}
-									<span class="float-right text-muted text-sm">&nbsp;{createdAt|date}</span>
+									<i class="fas {f_icon} me-2" style="color: {f_color};"></i>&nbsp;{f_title}
+									<span class="float-end text-muted text-sm">&nbsp;{createdAt|date}</span>
 								</a>
 							{/notifications}
 							</div>
@@ -106,11 +106,11 @@
 
 					{! User menu !}
 					<li class="nav-item dropdown user-menu">
-						<a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
+						<a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
 							<i class="far fa-user"></i>&nbsp;
 							<span class="d-none d-md-inline">{session.passport.user.f_login}</span>
 						</a>
-						<ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+						<ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
 							<li class="user-header bg-primary">
 								<img src="/img/logo/nodea_short.jpg" class="img-circle elevation-2" alt="User Image">
 								<p>
@@ -129,7 +129,7 @@
 							</li>
 							<li class="user-footer">
 								<a href="/user/settings" class="btn btn-default btn-flat">{#__ key="button.settings"/}</a>
-								<a href="/logout" class="btn btn-default btn-flat float-right">{#__ key="button.disconnect"/}</a>
+								<a href="/logout" class="btn btn-default btn-flat float-end">{#__ key="button.disconnect"/}</a>
 							</li>
 						</ul>
 					</li>

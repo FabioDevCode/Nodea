@@ -4,13 +4,11 @@
 		<div class="modal-content">
 			<div class="modal-header">
 				<h4 class="modal-title">{#__ key="entity.e_status.modal_title" /}</h4>
-				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-					<span aria-hidden="true">&times;</span>
-				</button>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>
 			<div class="modal-body"></div>
 			<div class="modal-footer">
-				<button type="button" class="btn btn-default" data-dismiss="modal">{#__ key="button.close" /}</button>
+				<button type="button" class="btn btn-default" data-bs-dismiss="modal">{#__ key="button.close" /}</button>
 				<button id="prevHelp" type="button" class="btn btn-primary">{#__ key="button.previous" /}</button>
 				<button id="nextHelp" type="button" class="btn btn-primary">{#__ key="button.next" /}</button>
 			</div>
@@ -25,7 +23,7 @@
 			<form class="no-init" name="modalcomment" method="post">
 				<div class="modal-header">
 					<h4 class="modal-title">{#__ key="entity.e_status.modal_title" /}</h4>
-					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
 						<span aria-hidden="true">&times;</span>
 					</button>
 				</div>
@@ -45,7 +43,7 @@
 					<input type="hidden" name="statusId">
 				</div>
 				<div class="modal-footer">
-					<button type="button" class="btn btn-default" data-dismiss="modal">{#__ key="button.close" /}</button>
+					<button type="button" class="btn btn-default" data-bs-dismiss="modal">{#__ key="button.close" /}</button>
 					<button type="submit" class="btn btn-primary">
 					<i class="fas fa-save">&nbsp;&nbsp;</i>
 					{#__ key="button.save" /}
@@ -62,15 +60,13 @@
 		<div class="modal-content" >
 			<div class="modal-header">
 				<h4 class="modal-title">{#__ key="entity.e_traceability.label_entity" /}</h4>
-				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-					<span aria-hidden="true">&times;</span>
-				</button>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 			</div>
 			<div class="modal-body">
 				{! MODAL CONTENT !}
 			</div>
 			<div class="modal-footer">
-				<button type="button" class="btn btn-default" data-dismiss="modal">{#__ key="button.close" /}</button>
+				<button type="button" class="btn btn-default" data-bs-dismiss="modal">{#__ key="button.close" /}</button>
 			</div>
 		</div>
 	</div>
